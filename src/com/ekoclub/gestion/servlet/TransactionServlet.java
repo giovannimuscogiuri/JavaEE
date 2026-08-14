@@ -1,2 +1,37 @@
-package com.ekoclub.gestion.servlet; import com.ekoclub.gestion.dao.*; import com.ekoclub.gestion.model.*; import com.google.gson.Gson; import jakarta.servlet.annotation.WebServlet; import jakarta.servlet.http.*; import java.io.*;
-@WebServlet("/api/transactions") public class TransactionServlet extends HttpServlet { private TransactionDAO dao = new TransactionDAO(); private Gson gson = new Gson(); @Override protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException { resp.setContentType("application/json"); resp.setCharacterEncoding("UTF-8"); resp.getWriter().print(gson.toJson(dao.getAllTransactions())); } @Override protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException { BufferedReader r=req.getReader(); StringBuilder sb=new StringBuilder(); String l; while((l=r.readLine())!=null)sb.append(l); Transaction t=gson.fromJson(sb.toString(),Transaction.class); dao.saveTransaction(t); resp.setContentType("application/json"); resp.getWriter().print(gson.toJson(t)); } }
+package com.ekoclub.gestion.servlet;
+import com.ekoclub.gestion.dao.*;
+import com.ekoclub.gestion.model.*;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+import java.io.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@WebServlet("/transactions")
+public class TransactionServlet extends HttpServlet {
+    private TransactionDAO dao = new TransactionDAO();
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setAttribute("transactions", dao.getAllTransactions());
+        req.getRequestDispatcher("/WEB-INF/views/transactions.jsp").forward(req, resp);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        Transaction t = new Transaction();
+        t.setType(req.getParameter("type"));
+        t.setDescription(req.getParameter("description"));
+
+        String amountStr = req.getParameter("amount");
+        if(amountStr != null && !amountStr.isEmpty()) {
+            t.setAmount(new BigDecimal(amountStr));
+        }
+
+        t.setTransactionDate(LocalDate.now());
+
+        dao.saveTransaction(t);
+        resp.sendRedirect(req.getContextPath() + "/transactions");
+    }
+}

@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="it">
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<!DOCTYPE html>
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <title>EkoClub - Login</title>
@@ -14,46 +16,29 @@
     <div class="login-card">
         <div class="login-icon"><i class="bi bi-tree-fill"></i></div>
         <h3 class="text-center text-success fw-bold mb-4">Accesso EkoClub</h3>
-        <div id="errorAlert" class="alert alert-danger d-none" role="alert"></div>
-        <form id="loginForm">
+
+        <% String error = request.getParameter("error");
+           if (error != null) { %>
+            <div class="alert alert-danger" role="alert">Credenziali errate o mancanti.</div>
+        <% } %>
+
+        <form action="${pageContext.request.contextPath}/login" method="POST">
             <div class="mb-3">
                 <label class="form-label text-muted">Indirizzo Email</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                    <input type="email" id="email" class="form-control" required placeholder="Inserisci la tua email">
+                    <input type="email" name="email" class="form-control" required placeholder="Inserisci la tua email">
                 </div>
             </div>
             <div class="mb-4">
                 <label class="form-label text-muted">Password</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                    <input type="password" id="password" class="form-control" required placeholder="Inserisci la password">
+                    <input type="password" name="password" class="form-control" required placeholder="Inserisci la password">
                 </div>
             </div>
             <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Entra nel Gestionale</button>
         </form>
     </div>
-    <script>
-        document.getElementById('loginForm').onsubmit = e => {
-            e.preventDefault();
-            fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    email: document.getElementById('email').value,
-                    password: document.getElementById('password').value
-                })
-            }).then(r => {
-                if(r.ok) window.location.href = 'index.html';
-                else {
-                    r.json().then(data => {
-                        const alert = document.getElementById('errorAlert');
-                        alert.textContent = data.error || 'Credenziali errate';
-                        alert.classList.remove('d-none');
-                    });
-                }
-            });
-        };
-    </script>
 </body>
 </html>

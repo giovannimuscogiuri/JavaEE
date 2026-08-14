@@ -1,84 +1,72 @@
 package com.ekoclub.gestion.servlet;
 import com.ekoclub.gestion.dao.*;
 import com.ekoclub.gestion.model.*;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import java.io.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.time.LocalDate;
 
-@WebServlet("/api/persons")
+@WebServlet("/persons")
 public class PersonServlet extends HttpServlet {
     private PersonDAO dao = new PersonDAO();
-    private Gson gson = new Gson();
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.setContentType("application/json");
-        resp.setCharacterEncoding("UTF-8");
-        resp.getWriter().print(gson.toJson(dao.getAllPersons()));
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setAttribute("persons", dao.getAllPersons());
+        req.getRequestDispatcher("/WEB-INF/views/persons.jsp").forward(req, resp);
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        BufferedReader r=req.getReader();
-        StringBuilder sb=new StringBuilder();
-        String l;
-        while((l=r.readLine())!=null)sb.append(l);
+        String action = req.getParameter("action");
 
-        JsonObject json = gson.fromJson(sb.toString(), JsonObject.class);
-        Person p = gson.fromJson(json, Person.class);
-
-        Long roleId = 2L; // default UTENTE
-        if (json.has("roleId") && !json.get("roleId").isJsonNull()) {
-            roleId = json.get("roleId").getAsLong();
-        }
-
-        dao.savePerson(p, roleId);
-
-        // Reload person to return with roles
-        Person savedP = null;
-        for (Person np : dao.getAllPersons()) {
-            if (np.getId().equals(p.getId())) {
-                savedP = np;
-                break;
-            }
-        }
-
-        resp.setContentType("application/json");
-        resp.getWriter().print(gson.toJson(savedP != null ? savedP : p));
-    }
-
-    @Override
-    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        String idStr = req.getParameter("id");
-        String roleIdStr = req.getParameter("roleId");
-
-        if (idStr == null || roleIdStr == null) {
-            resp.setStatus(400);
+        if ("updateRole".equals(action)) {
+            updateRole(req, resp);
             return;
         }
 
-        try (Connection c = DatabaseConnection.getConnection();
-             PreparedStatement del = c.prepareStatement("DELETE FROM person_role WHERE person_id = ?");
-             PreparedStatement ins = c.prepareStatement("INSERT INTO person_role (person_id, role_id) VALUES (?, ?)")) {
+        Person p = new Person();
+        p.setFirstName(req.getParameter("firstName"));
+        p.setLastName(req.getParameter("lastName"));
+        p.setEmail(req.getParameter("email"));
+        p.setPassword(req.getParameter("password"));
+        p.setJoinedDate(LocalDate.now());
 
-            long pId = Long.parseLong(idStr);
-            long rId = Long.parseLong(roleIdStr);
-
-            del.setLong(1, pId);
-            del.executeUpdate();
-
-            ins.setLong(1, pId);
-            ins.setLong(2, rId);
-            ins.executeUpdate();
-
-            resp.setStatus(200);
-        } catch (Exception e) {
-            e.printStackTrace();
-            resp.setStatus(500);
+        Long roleId = 2L;
+        String roleParam = req.getParameter("roleId");
+        if (roleParam != null && !roleParam.isEmpty()) {
+            roleId = Long.parseLong(roleParam);
         }
+
+        dao.savePerson(p, roleId);
+        resp.sendRedirect(req.getContextPath() + "/persons");
+    }
+
+    private void updateRole(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String idStr = req.getParameter("id");
+        String roleIdStr = req.getParameter("roleId");
+
+        if (idStr != null && roleIdStr != null) {
+            try (Connection c = DatabaseConnection.getConnection();
+                 PreparedStatement del = c.prepareStatement("DELETE FROM person_role WHERE person_id = ?");
+                 PreparedStatement ins = c.prepareStatement("INSERT INTO person_role (person_id, role_id) VALUES (?, ?)")) {
+
+                long pId = Long.parseLong(idStr);
+                long rId = Long.parseLong(roleIdStr);
+
+                del.setLong(1, pId);
+                del.executeUpdate();
+
+                ins.setLong(1, pId);
+                ins.setLong(2, rId);
+                ins.executeUpdate();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        resp.sendRedirect(req.getContextPath() + "/persons");
     }
 }
