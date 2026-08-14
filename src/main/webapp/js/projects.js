@@ -28,4 +28,3 @@ document.getElementById('addProjectForm').onsubmit=e=>{
         loadProjects();
     });
 };
-window.onload=loadProjects;

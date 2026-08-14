@@ -33,4 +33,3 @@ document.getElementById('addTransactionForm').onsubmit=e=>{
         loadTransactions();
     });
 };
-window.onload=loadTransactions;
