@@ -1,1 +1,66 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>EkoClub Brindisi - Gestionale</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"><style>body { padding-top: 50px; background-color: #f4f8f4; } .hero { background-color: #2e7d32; color: white; padding: 40px; border-radius: 10px; margin-bottom: 30px; } .card-custom { cursor: pointer; transition: transform 0.2s; } .card-custom:hover { transform: scale(1.05); }</style></head><body><div class="container"><div class="hero text-center shadow"><h1>Benvenuto in EkoClub Brindisi</h1><p class="lead">Pannello di Controllo per la gestione del Club</p></div><div class="row text-center"><div class="col-md-4 mb-4"><div class="card card-custom shadow-sm h-100" onclick="location.href='persons.html';"><div class="card-body"><h3 class="card-title text-success">👤 Persone & Ruoli</h3><p class="card-text">Gestisci i circa 400 membri del club, i nuovi iscritti e assegna i ruoli direttivi.</p></div></div></div><div class="col-md-4 mb-4"><div class="card card-custom shadow-sm h-100" onclick="location.href='projects.html';"><div class="card-body"><h3 class="card-title text-success">🌱 Progetti</h3><p class="card-text">Visualizza e crea i progetti ambientali o associativi promossi dall'EkoClub.</p></div></div></div><div class="col-md-4 mb-4"><div class="card card-custom shadow-sm h-100" onclick="location.href='transactions.html';"><div class="card-body"><h3 class="card-title text-success">💶 Contabilità</h3><p class="card-text">Pannello amministrativo per tenere traccia di entrate e uscite economiche del club.</p></div></div></div></div></div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script></body></html>
+<!DOCTYPE html><html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>EkoClub Brindisi - Gestionale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-tree-fill me-2"></i>EkoClub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="persons.html">Persone</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Progetti</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transactions.html">Contabilità</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 80px;">
+        <div class="hero text-center shadow-lg">
+            <h1 class="display-4 fw-bold"><i class="bi bi-leaf me-3"></i>Benvenuto in EkoClub Brindisi</h1>
+            <p class="lead mt-3 fs-4">Pannello di Controllo avanzato per la gestione del Club</p>
+        </div>
+
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card card-custom shadow h-100 p-4" onclick="location.href='persons.html';">
+                    <div class="card-body">
+                        <i class="bi bi-people-fill icon-large"></i>
+                        <h3 class="card-title text-success fw-bold">Persone & Ruoli</h3>
+                        <p class="card-text text-muted mt-3">Gestisci i circa 400 membri del club, registra i nuovi iscritti e assegna i ruoli direttivi.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom shadow h-100 p-4" onclick="location.href='projects.html';">
+                    <div class="card-body">
+                        <i class="bi bi-diagram-3-fill icon-large"></i>
+                        <h3 class="card-title text-success fw-bold">Progetti</h3>
+                        <p class="card-text text-muted mt-3">Visualizza, crea e monitora lo stato dei progetti ambientali e associativi promossi dall'EkoClub.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-custom shadow h-100 p-4" onclick="location.href='transactions.html';">
+                    <div class="card-body">
+                        <i class="bi bi-wallet2 icon-large"></i>
+                        <h3 class="card-title text-success fw-bold">Contabilità</h3>
+                        <p class="card-text text-muted mt-3">Pannello amministrativo per tenere traccia in modo trasparente di tutte le entrate e uscite economiche del club.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

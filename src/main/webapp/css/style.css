@@ -1,0 +1,7 @@
+body { padding-top: 80px; background-color: #f8fff8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body.home { padding-top: 20px; }
+.hero { background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white; padding: 60px 20px; border-radius: 15px; margin-bottom: 40px; }
+.card-custom { cursor: pointer; transition: all 0.3s ease; border: none; border-radius: 12px; }
+.card-custom:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(46, 125, 50, 0.2) !important; }
+.icon-large { font-size: 3rem; margin-bottom: 15px; color: #2e7d32; }
+.card-header-custom { background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%); color: white; }
