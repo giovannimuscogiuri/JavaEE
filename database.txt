@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS ekoclub_db; USE ekoclub_db;
+CREATE TABLE person (id BIGINT AUTO_INCREMENT PRIMARY KEY, first_name VARCHAR(255), last_name VARCHAR(255), email VARCHAR(255), phone_number VARCHAR(50), joined_date DATE);
+CREATE TABLE role (id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), description VARCHAR(255));
+CREATE TABLE person_role (person_id BIGINT NOT NULL, role_id BIGINT NOT NULL, PRIMARY KEY (person_id, role_id), FOREIGN KEY (person_id) REFERENCES person(id) ON DELETE CASCADE, FOREIGN KEY (role_id) REFERENCES role(id) ON DELETE CASCADE);
+CREATE TABLE project (id BIGINT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), description VARCHAR(255), start_date DATE, end_date DATE, status VARCHAR(50));
+CREATE TABLE project_person (project_id BIGINT NOT NULL, person_id BIGINT NOT NULL, PRIMARY KEY (project_id, person_id), FOREIGN KEY (project_id) REFERENCES project(id) ON DELETE CASCADE, FOREIGN KEY (person_id) REFERENCES person(id) ON DELETE CASCADE);
+CREATE TABLE transaction (id BIGINT AUTO_INCREMENT PRIMARY KEY, description VARCHAR(255), amount DECIMAL(10, 2), transaction_date DATE, type VARCHAR(50), project_id BIGINT NULL, person_id BIGINT NULL, FOREIGN KEY (project_id) REFERENCES project(id) ON DELETE SET NULL, FOREIGN KEY (person_id) REFERENCES person(id) ON DELETE SET NULL);

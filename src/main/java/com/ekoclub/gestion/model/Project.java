@@ -1,0 +1,3 @@
+package com.ekoclub.gestion.model; import java.time.LocalDate;
+public class Project { private Long id; private String name; private String description; private String status; private LocalDate startDate;
+public Long getId(){return id;} public void setId(Long i){id=i;} public String getName(){return name;} public void setName(String n){name=n;} public String getDescription(){return description;} public void setDescription(String d){description=d;} public String getStatus(){return status;} public void setStatus(String s){status=s;} public LocalDate getStartDate(){return startDate;} public void setStartDate(LocalDate s){startDate=s;} }

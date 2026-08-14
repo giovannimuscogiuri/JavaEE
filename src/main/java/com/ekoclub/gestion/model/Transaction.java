@@ -1,0 +1,3 @@
+package com.ekoclub.gestion.model; import java.time.LocalDate; import java.math.BigDecimal;
+public class Transaction { private Long id; private String description; private BigDecimal amount; private String type; private LocalDate transactionDate;
+public Long getId(){return id;} public void setId(Long i){id=i;} public String getDescription(){return description;} public void setDescription(String d){description=d;} public BigDecimal getAmount(){return amount;} public void setAmount(BigDecimal a){amount=a;} public String getType(){return type;} public void setType(String t){type=t;} public LocalDate getTransactionDate(){return transactionDate;} public void setTransactionDate(LocalDate t){transactionDate=t;} }

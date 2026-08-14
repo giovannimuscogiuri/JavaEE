@@ -1,0 +1,5 @@
+package com.ekoclub.gestion.dao; import com.ekoclub.gestion.model.Person; import java.sql.*; import java.util.*;
+public class PersonDAO {
+    public List<Person> getAllPersons() { List<Person> ls = new ArrayList<>(); try(Connection c=DatabaseConnection.getConnection(); Statement s=c.createStatement(); ResultSet rs=s.executeQuery("SELECT * FROM person")) { while(rs.next()){ Person p=new Person(); p.setId(rs.getLong("id")); p.setFirstName(rs.getString("first_name")); p.setLastName(rs.getString("last_name")); p.setEmail(rs.getString("email")); if(rs.getDate("joined_date")!=null) p.setJoinedDate(rs.getDate("joined_date").toLocalDate()); ls.add(p); } } catch(Exception e){} return ls; }
+    public void savePerson(Person p) { try(Connection c=DatabaseConnection.getConnection(); PreparedStatement ps=c.prepareStatement("INSERT INTO person (first_name, last_name, email, joined_date) VALUES (?,?,?,?)")) { ps.setString(1,p.getFirstName()); ps.setString(2,p.getLastName()); ps.setString(3,p.getEmail()); ps.setDate(4,p.getJoinedDate()!=null?java.sql.Date.valueOf(p.getJoinedDate()):null); ps.executeUpdate(); } catch(Exception e){} }
+}

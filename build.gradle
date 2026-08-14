@@ -1,0 +1,6 @@
+plugins { id 'eclipse-wtp'; id 'java'; id 'war' }
+group = 'com.ekoclub'
+version = '0.0.1-SNAPSHOT'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencies { providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'; implementation 'com.mysql:mysql-connector-j:8.3.0'; implementation 'com.google.code.gson:gson:2.10.1' }

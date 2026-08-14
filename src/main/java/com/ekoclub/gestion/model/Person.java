@@ -1,0 +1,3 @@
+package com.ekoclub.gestion.model; import java.time.LocalDate;
+public class Person { private Long id; private String firstName; private String lastName; private String email; private String phoneNumber; private LocalDate joinedDate;
+public Long getId(){return id;} public void setId(Long i){id=i;} public String getFirstName(){return firstName;} public void setFirstName(String f){firstName=f;} public String getLastName(){return lastName;} public void setLastName(String l){lastName=l;} public String getEmail(){return email;} public void setEmail(String e){email=e;} public LocalDate getJoinedDate(){return joinedDate;} public void setJoinedDate(LocalDate j){joinedDate=j;} }

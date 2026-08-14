@@ -1,0 +1,5 @@
+package com.ekoclub.gestion.dao; import com.ekoclub.gestion.model.Project; import java.sql.*; import java.util.*;
+public class ProjectDAO {
+    public List<Project> getAllProjects() { List<Project> ls = new ArrayList<>(); try(Connection c=DatabaseConnection.getConnection(); Statement s=c.createStatement(); ResultSet rs=s.executeQuery("SELECT * FROM project")) { while(rs.next()){ Project p=new Project(); p.setId(rs.getLong("id")); p.setName(rs.getString("name")); p.setDescription(rs.getString("description")); p.setStatus(rs.getString("status")); if(rs.getDate("start_date")!=null) p.setStartDate(rs.getDate("start_date").toLocalDate()); ls.add(p); } } catch(Exception e){} return ls; }
+    public void saveProject(Project p) { try(Connection c=DatabaseConnection.getConnection(); PreparedStatement ps=c.prepareStatement("INSERT INTO project (name, description, status, start_date) VALUES (?,?,?,?)")) { ps.setString(1,p.getName()); ps.setString(2,p.getDescription()); ps.setString(3,p.getStatus()); ps.setDate(4,p.getStartDate()!=null?java.sql.Date.valueOf(p.getStartDate()):null); ps.executeUpdate(); } catch(Exception e){} }
+}
